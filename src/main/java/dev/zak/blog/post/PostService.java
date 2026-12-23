@@ -18,6 +18,11 @@ public class PostService {
         return postRepository.save(post);
     }
 
+    public Post getBySlug(String slug) {
+        return postRepository.findBySlug(slug)
+                .orElseThrow(() -> new PostNotFoundException(slug));
+    }
+
     private String toSlug(String title) {
         return title.toLowerCase()
                 .replaceAll("[^a-z0-9\\s-]", "")

@@ -4,10 +4,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/posts")
@@ -25,5 +22,11 @@ public class PostController {
         PostResponse createdPostDto = PostResponse.from(post);
         // finally call the response entity to respond with the created post and http status
         return new ResponseEntity<>(createdPostDto, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/{slug}")
+    public ResponseEntity<PostResponse> getPostById(@PathVariable String slug) {
+        Post post = postService.getBySlug(slug);
+        return ResponseEntity.ok(PostResponse.from(post));
     }
 }
